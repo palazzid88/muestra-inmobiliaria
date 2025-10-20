@@ -1,39 +1,43 @@
+'use client';
 import React from 'react';
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
 
 export default function ContactSection() {
-  const whatsappLink = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP_LINK;
-  const email = process.env.NEXT_PUBLIC_CLIENT_EMAIL;
+  const whatsappLink = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP_LINK || 'https://wa.me/549112345678';
+  const email = process.env.NEXT_PUBLIC_CLIENT_EMAIL || 'contacto@inmobiliaria.com';
+  const telefono = process.env.NEXT_PUBLIC_CLIENT_PHONE || '+54 11 1234-5678';
+  const direccion = process.env.NEXT_PUBLIC_CLIENT_ADDRESS || 'Av. Siempre Viva 123, Ciudad, País';
+  const facebook = process.env.NEXT_PUBLIC_CLIENT_FACEBOOK || 'https://facebook.com/inmobiliaria';
+  const instagram = process.env.NEXT_PUBLIC_CLIENT_INSTAGRAM || 'https://instagram.com/inmobiliaria';
+
+  const contacts = [
+    { icon: <FaMapMarkerAlt />, label: 'Dirección', value: direccion },
+    { icon: <FaPhone />, label: 'Teléfono', value: telefono, link: `tel:${telefono}` },
+    { icon: <FaWhatsapp />, label: 'WhatsApp', value: 'Consultar', link: whatsappLink },
+    { icon: <FaEnvelope />, label: 'Email', value: email, link: `mailto:${email}` },
+    { icon: <FaFacebookF />, label: 'Facebook', value: 'Ver perfil', link: facebook },
+    { icon: <FaInstagram />, label: 'Instagram', value: 'Ver perfil', link: instagram },
+  ];
 
   return (
-    <section className="my-10" id="contacto">
-      <h2 className="text-2xl font-bold mb-4">Contacto</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <form className="flex flex-col gap-4">
-          <input type="text" placeholder="Nombre" className="p-2 border rounded-md" />
-          <input type="email" placeholder="Email" className="p-2 border rounded-md" />
-          <textarea placeholder="Mensaje" className="p-2 border rounded-md" rows={4}></textarea>
-          <button
-            type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
-          >
-            Enviar
-          </button>
-        </form>
-        <div className="flex flex-col justify-center gap-4">
-          <p className="text-gray-700">También podés contactarnos por WhatsApp o email:</p>
-          <a
-            href={whatsappLink}
-            target="_blank"
-            className="text-white bg-green-500 px-4 py-2 rounded-md inline-block hover:bg-green-600"
-          >
-            WhatsApp
-          </a>
-          {email && (
-            <a href={`mailto:${email}`} className="text-blue-600 hover:underline">
-              {email}
-            </a>
-          )}
-        </div>
+    <section className="bg-gray-100 py-10 px-6" id="contacto">
+      <h2 className="text-2xl font-bold mb-6 text-center">Contacto</h2>
+      <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {contacts.map((item, idx) => (
+          <div key={idx} className="flex items-center gap-4 bg-white p-4 rounded-lg shadow hover:shadow-md transition">
+            <div className="text-blue-600 text-xl">{item.icon}</div>
+            <div className="flex flex-col">
+              <span className="font-semibold text-gray-700">{item.label}</span>
+              {item.link ? (
+                <a href={item.link} target="_blank" className="text-gray-600 hover:text-blue-600">
+                  {item.value}
+                </a>
+              ) : (
+                <span className="text-gray-600">{item.value}</span>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

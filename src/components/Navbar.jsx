@@ -13,7 +13,7 @@ export default function Navbar() {
         <div className="space-x-6">
           <a href="#propiedades" className="text-white hover:opacity-80">Propiedades</a>
           <a href="#destacadas" className="text-white hover:opacity-80">Destacadas</a>
-          <a href="#contacto" className="text-white hover:opacity-80">Contacto</a>
+          <a href="#footer" className="text-white hover:opacity-80">Contacto</a>
         </div>
       </div>
     </nav>

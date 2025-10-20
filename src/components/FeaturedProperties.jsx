@@ -6,7 +6,6 @@ export default function FeaturedProperties({ properties }) {
 
   return (
     <section className="mb-10">
-      <h2 className="text-2xl font-bold mb-4">Propiedades Destacadas</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {properties.map((prop) => (
           <PropertyCard key={prop.id} property={prop} />

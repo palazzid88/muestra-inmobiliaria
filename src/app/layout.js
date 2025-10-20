@@ -12,7 +12,8 @@ export default function RootLayout({ children }) {
     <html lang="es">
       <body className="bg-gray-50 text-gray-800">
         <Navbar />
-        <main>{children}</main>
+        {/* Padding-top igual a la altura aproximada de la navbar */}
+        <main className="pt-24">{children}</main>
         <Footer />
       </body>
     </html>
